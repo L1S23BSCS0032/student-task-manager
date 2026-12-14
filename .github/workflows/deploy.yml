@@ -1,3 +1,4 @@
+
 name: Deploy Student Task Manager to Vercel
 
 on:
@@ -17,6 +18,10 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Generate deployment version
+        run: |
+          echo "{\"version\":\"${GITHUB_SHA}\"}" > version.json
 
       - name: Install Vercel CLI
         run: npm install --global vercel@latest

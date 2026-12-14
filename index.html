@@ -20,9 +20,37 @@
 
         <h2>My Tasks</h2>
         <ul id="taskList"></ul>
-
     </div>
 
     <script src="script.js"></script>
+
+    <script>
+        let currentVersion = null;
+
+        async function checkForUpdates() {
+            try {
+                const response = await fetch(
+                    '/version.json?t=' + Date.now(),
+                    { cache: 'no-store' }
+                );
+
+                if (!response.ok) return;
+
+                const data = await response.json();
+
+                if (currentVersion === null) {
+                    currentVersion = data.version;
+                } else if (currentVersion !== data.version) {
+                    window.location.reload();
+                }
+            } catch (error) {
+                console.log('Checking for updates...');
+            }
+        }
+
+        checkForUpdates();
+        setInterval(checkForUpdates, 5000);
+    </script>
+
 </body>
 </html>
